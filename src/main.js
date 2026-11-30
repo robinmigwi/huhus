@@ -4,10 +4,11 @@ import { menuImageMap, categoryImageMap } from "./menu-images.js";
 if (window.location.pathname.startsWith("/admin")) {
   import("./admin.js");
 } else if (window.location.pathname.startsWith("/offers")) {
-  import("./customer-premium.css");
-  import("./offers.js");
+  import("./customer-premium.css")
+    .then(() => import("./zhack-storefront.css"))
+    .then(() => import("./offers.js"));
 } else {
-  import("./customer-premium.css");
+  import("./customer-premium.css").then(() => import("./zhack-storefront.css"));
 
 const imageAssets = {
   chicken: new URL("../huhus/1.jpg", import.meta.url).href,
@@ -24,6 +25,7 @@ const imageAssets = {
 
 const pizzaImage = "https://huhuspizza.co.ke/sites/default/files/default_images/chicken%20hawaiin-pizza.PNG";
 const logoImage = "https://huhuspizza.co.ke/sites/default/files/Huhus_logo.png";
+const headerLogoImage = "/huhus-logo-sticker.webp";
 
 let categories = [
   { id: "Pizza", label: "Pizza", image: pizzaImage, intro: "Classic favourites, loaded with toppings." },
@@ -120,6 +122,7 @@ menu = menu.map((item) => ({ ...item, image: menuImageMap[item.id] || categoryIm
 categories = categories.map((category) => ({ ...category, image: categoryImageMap[category.id] || category.image }));
 
 const featuredDeals = [
+  { id: "pizza-meat-deluxe", kicker: "THE HUHU'S PIZZA FAVOURITE", fallbackName: "Meat Deluxe", fallbackDescription: "BBQ steak, boerewors, macon and pepperoni." },
   { id: "offer-burger-combo", kicker: "THE EVERYDAY COMBO", fallbackName: "Huhu's Burger Combo", fallbackDescription: "Burger, fries and Coca-Cola." },
   { id: "offer-family-feast", kicker: "MADE FOR SHARING", fallbackName: "Crunchy Family Feast", fallbackDescription: "12 pieces of chicken, 2 chips, 2 coleslaw and 2-litre soda." },
 ];
@@ -158,12 +161,13 @@ const app = document.querySelector("#app");
 app.innerHTML = `
   <div class="preview-strip"><span class="preview-pulse"></span><b>PREVIEW ENVIRONMENT</b><span>Orders are for demonstration only</span><span class="network-status" id="network-status">Online</span></div>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="Huhu's home"><img src="${logoImage}" alt="Huhu's Pizza & Grill logo"><span class="brand-wordmark">HUHU'S <small>PIZZA & GRILL</small></span></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="Huhu's home"><img src="${headerLogoImage}" alt="Huhu's Pizza & Grill logo"></a>
+    <nav class="desktop-nav" id="primary-navigation" aria-label="Main navigation">
       <a href="#menu-section" class="nav-active">Menu</a>
       <a href="/offers">Offers</a>
       <a href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Find us</a>
     </nav>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="header-actions">
       <button class="install-app" id="install-app" type="button" aria-label="Install Huhu's app">↓ <span>Install</span></button>
       <button class="header-cart" id="open-cart" aria-label="Open cart">
@@ -173,43 +177,110 @@ app.innerHTML = `
   </header>
 
   <main>
-    <section class="hero offers-hero deal-stage" aria-label="Featured Huhu's deals">
-      <div class="offers-hero-inner">
-        <div class="offers-visual">
-          <div class="offers-image-stack" aria-label="Featured deal photography">
-            <div class="offers-image active" data-offer-image="0">
-              <img id="hero-offer-image-0" src="${escapeHtml(initialHeroItems[0]?.image || imageAssets.burger)}" alt="${escapeHtml(initialHeroItems[0]?.name || "Huhu's Burger Combo")}">
-            </div>
-            <div class="offers-image" data-offer-image="1">
-              <img id="hero-offer-image-1" src="${escapeHtml(initialHeroItems[1]?.image || imageAssets.chicken)}" alt="${escapeHtml(initialHeroItems[1]?.name || "Crunchy Family Feast")}">
-            </div>
+    <section class="hero offers-hero zhack-hero" aria-label="Huhu's Pizza & Grill featured food">
+      <div class="zhack-hero-inner">
+        <div class="zhack-hero-copy">
+          <div class="zhack-sticker zhack-open-sticker"><span class="sticker-spark">✦</span> PIZZA & GRILL IN KITISURU</div>
+          <h1>Pizza.<br>Big bites.<br><span>Good times.</span></h1>
+          <p>Your spot for loaded pizzas, burgers, crispy chicken and something sweet. Find your Huhu's favourite and get your order started.</p>
+          <div class="zhack-hero-actions">
+            <button class="zhack-button zhack-button-primary" type="button" data-go-category="Pizza">Find your slice <span>↗</span></button>
+            <a class="zhack-button zhack-button-light" href="#visit-us">Find Huhu's <span>↗</span></a>
           </div>
-          <div class="offer-controls">
-            <div class="offer-dots" role="tablist" aria-label="Choose a featured deal">
-              <button class="offer-dot active" type="button" data-hero-index="0" aria-label="Show Huhu's Burger Combo" aria-selected="true"></button>
-              <button class="offer-dot" type="button" data-hero-index="1" aria-label="Show Crunchy Family Feast" aria-selected="false"></button>
-            </div>
-            <span class="offer-count"><b id="offer-current">01</b> / 02</span>
-            <div class="offer-arrows">
-              <button type="button" data-hero-prev aria-label="Previous deal">←</button>
-              <button type="button" data-hero-next aria-label="Next deal">→</button>
-            </div>
-          </div>
+          <div class="zhack-hero-note"><span class="zhack-note-dot"></span> PIZZA, BURGERS, CHICKEN & MORE</div>
         </div>
-        <div class="offers-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> THE HUHU'S DEALS</div>
-          <div class="offers-kicker" id="hero-offer-kicker">THE EVERYDAY COMBO</div>
-          <h1 id="hero-offer-title">${escapeHtml(initialHeroItems[0]?.name || featuredDeals[0].fallbackName)}<span class="deal-title-period">.</span></h1>
-          <p id="hero-offer-description">${escapeHtml(initialHeroItems[0]?.description || featuredDeals[0].fallbackDescription)}</p>
-          <div class="offer-price-line">
-            <div><span>ONE GOOD PRICE</span><strong id="hero-offer-price">KES ${money(initialHeroItems[0]?.price ?? 650)}</strong></div>
-            <small>Made fresh when you order.</small>
+        <div class="offers-visual hero-depth-visual zhack-hero-visual">
+          <div class="zhack-hero-art" aria-hidden="true">
+            <div class="zhack-hero-orbit"></div>
+            <div class="zhack-basil zhack-basil-left"><svg viewBox="0 0 200 100"><path d="M12 51C32 9 91 3 188 51 106 100 40 91 12 51Z" fill="#3C8738" stroke="#27120F" stroke-width="5"/><path d="M15 52 186 51M51 52 72 22M86 52 111 17M119 52 151 34M51 52 72 82M87 52 111 83M120 52 150 68" fill="none" stroke="#B7D77A" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <div class="zhack-basil zhack-basil-right"><svg viewBox="0 0 200 100"><path d="M12 51C32 9 91 3 188 51 106 100 40 91 12 51Z" fill="#2E7134" stroke="#27120F" stroke-width="5"/><path d="M15 52 186 51M51 52 72 22M86 52 111 17M119 52 151 34M51 52 72 82M87 52 111 83M120 52 150 68" fill="none" stroke="#B7D77A" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <svg class="zhack-ingredient zhack-tomato" viewBox="0 0 120 120"><circle cx="60" cy="64" r="45" fill="#E64B3C" stroke="#27120F" stroke-width="5"/><path d="M60 15 68 35 90 25 78 46 101 58 77 62 87 87 62 72 43 93 46 66 20 62 43 51 30 29 53 38Z" fill="#F9B85B" stroke="#27120F" stroke-width="3"/><path d="M60 14 66 26 81 19 72 34 88 43 69 41 60 55 51 41 34 44 47 32 38 18 54 25Z" fill="#417D36" stroke="#27120F" stroke-width="3"/></svg>
+            <svg class="zhack-ingredient zhack-mushroom" viewBox="0 0 130 120"><path d="M48 59 40 110Q64 120 88 110L80 58Z" fill="#FFF1DA" stroke="#27120F" stroke-width="5"/><path d="M12 63C10 30 37 9 68 10 98 11 122 31 118 63 91 76 39 76 12 63Z" fill="#F0A35B" stroke="#27120F" stroke-width="5"/><ellipse cx="39" cy="42" rx="7" ry="8" fill="#FFF1DA" stroke="#27120F" stroke-width="3"/><ellipse cx="72" cy="28" rx="7" ry="8" fill="#FFF1DA" stroke="#27120F" stroke-width="3"/><ellipse cx="93" cy="49" rx="7" ry="8" fill="#FFF1DA" stroke="#27120F" stroke-width="3"/></svg>
+            <svg class="zhack-ingredient zhack-pepperoni" viewBox="0 0 120 120"><circle cx="60" cy="60" r="49" fill="#D74735" stroke="#27120F" stroke-width="5"/><circle cx="38" cy="39" r="7" fill="#8B201D"/><circle cx="73" cy="30" r="6" fill="#8B201D"/><circle cx="84" cy="66" r="7" fill="#8B201D"/><circle cx="47" cy="78" r="8" fill="#8B201D"/><circle cx="28" cy="62" r="5" fill="#8B201D"/><path d="M33 25Q49 11 68 16" stroke="#FFF1DA" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            <span class="zhack-fresh-badge">BIG FLAVOUR<br>ENERGY <b>✦</b></span>
           </div>
-          <button class="offer-cta" id="hero-add-offer" type="button" data-add="offer-burger-combo">Add this deal to your order <span>↗</span></button>
-          <button class="offers-menu-link" type="button" data-go-category="Offers">Browse all Huhu's offers <span>↗</span></button>
+          <div class="offers-image-stack zhack-pizza-stack" aria-label="Featured Huhu's food photography">
+            <div class="offers-image active" data-offer-image="0"><img id="hero-offer-image-0" src="${escapeHtml(initialHeroItems[0]?.image || pizzaImage)}" alt="${escapeHtml(initialHeroItems[0]?.name || "Huhu's Meat Deluxe pizza")}"></div>
+            <div class="offers-image" data-offer-image="1"><img id="hero-offer-image-1" src="${escapeHtml(initialHeroItems[1]?.image || imageAssets.burger)}" alt="${escapeHtml(initialHeroItems[1]?.name || "Huhu's Burger Combo")}"></div>
+            <div class="offers-image" data-offer-image="2"><img id="hero-offer-image-2" src="${escapeHtml(initialHeroItems[2]?.image || imageAssets.chicken)}" alt="${escapeHtml(initialHeroItems[2]?.name || "Crunchy Family Feast")}"></div>
+          </div>
+          <article class="hero-offer-card">
+            <div class="hero-offer-card-top"><span id="hero-offer-kicker">THE HUHU'S PIZZA FAVOURITE</span><span class="hero-live-dot"></span></div>
+            <h2 id="hero-offer-title">${escapeHtml(initialHeroItems[0]?.name || featuredDeals[0].fallbackName)}<span class="deal-title-period">.</span></h2>
+            <p id="hero-offer-description">${escapeHtml(initialHeroItems[0]?.description || featuredDeals[0].fallbackDescription)}</p>
+            <div class="hero-variant-picker" id="hero-variant-picker" hidden></div>
+            <div class="offer-price-line">
+              <div><span id="hero-price-label">PIZZA SIZE & PRICE</span><strong id="hero-offer-price">KES ${money(initialHeroItems[0]?.variants?.[0]?.price ?? initialHeroItems[0]?.price ?? 650)}</strong></div>
+              <button class="offer-cta" id="hero-add-offer" type="button" data-add="pizza-meat-deluxe">Add to order <span>↗</span></button>
+            </div>
+          </article>
+          <div class="offer-controls zhack-hero-controls">
+            <div class="offer-dots" role="tablist" aria-label="Choose a featured Huhu's item">
+              ${featuredDeals.map((deal, index) => `<button class="offer-dot ${index === 0 ? "active" : ""}" type="button" data-hero-index="${index}" aria-label="Show ${escapeHtml(initialHeroItems[index]?.name || deal.fallbackName)}" aria-selected="${index === 0}"></button>`).join("")}
+            </div>
+            <span class="offer-count"><b id="offer-current">01</b> / <span id="offer-total">${String(featuredDeals.length).padStart(2, "0")}</span></span>
+            <div class="offer-arrows"><button type="button" data-hero-prev aria-label="Previous featured item">←</button><button type="button" data-hero-next aria-label="Next featured item">→</button></div>
+          </div>
         </div>
       </div>
       <div class="hero-bottom-mark">HUHU'S PIZZA & GRILL <span>•</span> KITISURU, NAIROBI</div>
+    </section>
+
+    <section class="top-picks-section" id="top-picks">
+      <div class="zhack-section-container">
+        <div class="zhack-section-heading">
+          <div><span class="zhack-eyebrow">✦ A FEW FAVOURITES</span><h2>Huhu's top picks<span>.</span></h2><p>Start with a favourite, then find a new one.</p></div>
+          <a class="zhack-button zhack-button-light" href="#menu-section">View the menu <span>↗</span></a>
+        </div>
+        <div class="top-picks-grid" id="top-picks-grid"></div>
+      </div>
+    </section>
+
+    <section class="featured-promo-banner">
+      <div class="featured-promo-photo"><img src="${menuImageMap["pizza-meat-deluxe"] || pizzaImage}" alt="Huhu's Meat Deluxe pizza" loading="lazy"></div>
+      <div class="featured-promo-copy">
+        <span class="zhack-eyebrow zhack-eyebrow-gold">✦ MADE FOR THE TABLE</span>
+        <h2>Bring your people.<br><span>We'll bring the flavour.</span></h2>
+        <p>From a loaded pizza to burgers, chicken and sides, there's plenty to put in the middle of the table.</p>
+        <a class="zhack-button zhack-button-primary" href="/offers">See Huhu's offers <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu-section">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> PICK YOUR FAVOURITES</div><h2>The Huhu's menu</h2><p>What are you in the mood for today?</p></div>
+        <div class="menu-search"><span>⌕</span><input id="menu-search" type="search" placeholder="Search the menu..." aria-label="Search menu"><kbd>⌘ K</kbd></div>
+      </div>
+      <div class="category-bar" id="category-bar"></div>
+      <div class="menu-meta"><span id="results-label">Showing all menu items</span><span>Prices in <b>KES</b></span></div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="visit-section" id="visit-us">
+      <div class="visit-photo"><img src="${menuImageMap["pizza-meat-deluxe"] || pizzaImage}" alt="A Huhu's pizza ready to share" loading="lazy"><span class="visit-photo-sticker">KITISURU<br>FAVOURITES <b>✦</b></span></div>
+      <div class="visit-intro">
+        <span class="zhack-eyebrow">✦ COME THROUGH</span>
+        <h2>Your neighbourhood<br>pizza stop<span>.</span></h2>
+        <p>Find Huhu's at Total Energies, Kitisuru Place, Getathuru Road, Nairobi. Come by or start your order online.</p>
+        <a class="zhack-button zhack-button-primary" href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Get directions <span>↗</span></a>
+        <div class="visit-details">
+          <div><small>FIND US</small><b>Total Energies, Kitisuru Place<br>Getathuru Road, Nairobi</b></div>
+          <div><small>CALL TO ORDER</small><b>+254 743 830 555</b></div>
+          <div><small>OPEN DAILY</small><b>Monday – Sunday<br>8:00 AM – 11:00 PM</b></div>
+          <a class="visit-call" href="tel:+254743830555">Call Huhu's <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="huhu-ways-section">
+      <div class="zhack-section-container">
+        <div class="zhack-section-heading"><div><span class="zhack-eyebrow">✦ PICK YOUR KIND OF GOOD</span><h2>What's the mood today<span>?</span></h2><p>A little something for whatever you're craving.</p></div></div>
+        <div class="huhu-ways-grid">
+          <article class="huhu-way-card huhu-way-pizza"><span>01 / PIZZA</span><h3>Slice into<br>something good.</h3><p>Meat Deluxe, Hawaiian, Four Seasons and more.</p><button type="button" data-go-category="Pizza">Explore pizzas <b>↗</b></button></article>
+          <article class="huhu-way-card huhu-way-grill"><span>02 / FROM THE GRILL</span><h3>Big bites.<br>Good times.</h3><p>Burgers, crispy chicken and sides.</p><button type="button" data-go-category="Burgers">Explore the grill <b>↗</b></button></article>
+          <article class="huhu-way-card huhu-way-sweet"><span>03 / SOMETHING SWEET</span><h3>Save a little<br>room.</h3><p>Milkshakes, ice cream, juices and more.</p><button type="button" data-go-category="Milkshakes">Find your treat <b>↗</b></button></article>
+        </div>
+      </div>
     </section>
 
     <section class="daily-offers-section" id="daily-offers">
@@ -250,29 +321,9 @@ app.innerHTML = `
       <div class="daily-offers-foot"><span>Swipe to explore more offers</span><span class="daily-progress"><i></i></span></div>
     </section>
 
-    <section class="menu-section" id="menu-section">
-      <div class="section-heading">
-        <div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> PICK YOUR FAVOURITES</div><h2>The Huhu's menu</h2><p>What are you in the mood for today?</p></div>
-        <div class="menu-search"><span>⌕</span><input id="menu-search" type="search" placeholder="Search the menu..." aria-label="Search menu"><kbd>⌘ K</kbd></div>
-      </div>
-      <div class="category-bar" id="category-bar"></div>
-      <div class="menu-meta"><span id="results-label">Showing all menu items</span><span>Prices in <b>KES</b></span></div>
-      <div class="product-grid" id="product-grid"></div>
-    </section>
-
-    <section class="visit-section" id="visit-us">
-      <div class="visit-intro">
-        <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> COME THROUGH</div>
-        <h2>Good food is<br>closer than you think<span>.</span></h2>
-        <p>Find Huhu's at Total Energies, Kitisuru Place, Getathuru Road, Nairobi.</p>
-        <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Get directions <span>↗</span></a>
-      </div>
-      <div class="visit-details">
-        <div><small>FIND US</small><b>Total Energies, Kitisuru Place<br>Getathuru Road, Nairobi</b></div>
-        <div><small>CALL TO ORDER</small><b>+254 743 830 555</b></div>
-        <div><small>OPEN DAILY</small><b>Monday – Sunday<br>8:00 AM – 11:00 PM</b></div>
-        <a class="visit-call" href="tel:+254743830555">Call Huhu's <span>↗</span></a>
-      </div>
+    <section class="zhack-order-cta">
+      <div class="zhack-cta-copy"><span class="zhack-eyebrow zhack-eyebrow-gold">✦ YOUR NEXT HUHU'S MOMENT</span><h2>Ready for your<br><span>first bite?</span></h2><p>Pick your favourites and build your order.</p><button class="zhack-button zhack-button-primary" type="button" data-go-category="All">Start your order <span>↗</span></button></div>
+      <div class="zhack-cta-art" aria-hidden="true"><img src="${menuImageMap["pizza-meat-deluxe"] || pizzaImage}" alt=""><span>HUHU'S<br>GOOD FOOD <b>✦</b></span></div>
     </section>
   </main>
 
@@ -400,6 +451,18 @@ function renderProductCard(item, compact = false) {
         </div>
       </div>
     </article>`;
+}
+
+function renderTopPicks() {
+  const holder = document.querySelector("#top-picks-grid");
+  if (!holder) return;
+  const preferred = ["pizza-meat-deluxe", "pizza-hawaiian", "burger-crunchy-chicken"];
+  const picks = preferred.map(id => menu.find(item => item.id === id)).filter(Boolean).slice(0, 3);
+  holder.innerHTML = picks.map((item, index) => `
+    <div class="top-pick-wrap">
+      <span class="top-pick-index">0${index + 1} / HUHU'S PICK</span>
+      ${renderProductCard(item, false)}
+    </div>`).join("");
 }
 
 function renderMenu() {
@@ -581,6 +644,7 @@ async function loadBackendMenu() {
       const previous = new Map(categories.map((item) => [item.id, item]));
       categories = payload.categories.map((item) => ({ ...(previous.get(item.id) || {}), ...item, image: item.image_url || categoryImageMap[item.id] || (previous.get(item.id) || {}).image || pizzaImage }));
     }
+    renderTopPicks();
     renderMenu();
     showHeroSlide(activeHeroSlide);
   } catch { /* keep the bundled catalogue available when offline */ }
@@ -645,11 +709,25 @@ function showHeroSlide(index) {
   const title = document.querySelector("#hero-offer-title");
   const description = document.querySelector("#hero-offer-description");
   const price = document.querySelector("#hero-offer-price");
+  const priceLabel = document.querySelector("#hero-price-label");
+  const variantPicker = document.querySelector("#hero-variant-picker");
+  const variants = item?.variants || [];
+  const selectedVariantIndex = Math.min(state.variantSelections[deal.id] || 0, Math.max(0, variants.length - 1));
+  const selectedVariant = variants[selectedVariantIndex];
   if (kicker) kicker.textContent = deal.kicker;
   if (title) title.innerHTML = `${escapeHtml(item?.name || deal.fallbackName)}<span class="deal-title-period">.</span>`;
   if (description) description.textContent = item?.description || deal.fallbackDescription;
   if (price) {
-    price.textContent = Number.isFinite(item?.price) ? `KES ${money(item.price)}` : "Ask in store";
+    price.textContent = selectedVariant
+      ? `KES ${money(selectedVariant.price)}`
+      : Number.isFinite(item?.price) ? `KES ${money(item.price)}` : "Ask in store";
+  }
+  if (priceLabel) priceLabel.textContent = variants.length ? "PIZZA SIZE & PRICE" : "ONE GOOD PRICE";
+  if (variantPicker) {
+    variantPicker.hidden = !variants.length;
+    variantPicker.innerHTML = variants.length
+      ? `<span class="hero-variant-heading">CHOOSE YOUR SIZE</span><div class="hero-variant-options">${variants.map((variant, index) => `<button type="button" class="hero-variant-option ${index === selectedVariantIndex ? "selected" : ""}" data-hero-variant-item="${escapeHtml(item.id)}" data-hero-variant-index="${index}" aria-pressed="${index === selectedVariantIndex}"><span>${escapeHtml(variant.label)}</span><b>KES ${money(variant.price)}</b></button>`).join("")}</div>`
+      : "";
   }
 
   const count = document.querySelector("#offer-current");
@@ -658,9 +736,12 @@ function showHeroSlide(index) {
   if (addButton) {
     addButton.dataset.add = deal.id;
     addButton.disabled = !item || item.available === false;
+    addButton.innerHTML = selectedVariant
+      ? `Add ${escapeHtml(selectedVariant.label)} to your order <span>↗</span>`
+      : `Add this deal to your order <span>↗</span>`;
     addButton.setAttribute("aria-label", item?.available === false
       ? `${item.name} is currently unavailable`
-      : `Add ${item?.name || deal.fallbackName} to your order`);
+      : `Add ${selectedVariant ? selectedVariant.label + " " : ""}${item?.name || deal.fallbackName} to your order`);
   }
 }
 showHeroSlide(0);
@@ -684,6 +765,31 @@ offersHero?.addEventListener("focusout", () => {
   window.clearInterval(heroAutoAdvance);
   heroAutoAdvance = window.setInterval(() => showHeroSlide(activeHeroSlide + 1), 6500);
 });
+
+// Gentle pointer parallax gives the food scene depth without pinning the page or slowing ordering.
+const heroDepthVisual = document.querySelector(".hero-depth-visual");
+const heroDepthReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (heroDepthVisual && !heroDepthReducedMotion) {
+  const depthProperties = ["--depth-near-x", "--depth-near-y", "--depth-mid-x", "--depth-mid-y", "--depth-far-x", "--depth-far-y", "--depth-image-x", "--depth-image-y"];
+  heroDepthVisual.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    const rect = heroDepthVisual.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    heroDepthVisual.style.setProperty("--depth-near-x", `${x * 24}px`);
+    heroDepthVisual.style.setProperty("--depth-near-y", `${y * 20}px`);
+    heroDepthVisual.style.setProperty("--depth-mid-x", `${x * 14}px`);
+    heroDepthVisual.style.setProperty("--depth-mid-y", `${y * 12}px`);
+    heroDepthVisual.style.setProperty("--depth-far-x", `${x * 8}px`);
+    heroDepthVisual.style.setProperty("--depth-far-y", `${y * 7}px`);
+    heroDepthVisual.style.setProperty("--depth-image-x", `${x * -5}px`);
+    heroDepthVisual.style.setProperty("--depth-image-y", `${y * -4}px`);
+  });
+  heroDepthVisual.addEventListener("pointerleave", () => {
+    depthProperties.forEach((property) => heroDepthVisual.style.setProperty(property, "0px"));
+  });
+}
 
 // Daily Offers carousel: autoplay through every poster, with manual controls and touch support.
 const dailyOffersTrack = document.querySelector("#daily-offers-track");
@@ -749,6 +855,21 @@ if (dailyOffersTrack) {
 }
 
 document.addEventListener("click", (event) => {
+  const mobileMenuToggle = event.target.closest("#mobile-menu-toggle");
+  const siteHeader = document.querySelector(".site-header");
+  if (mobileMenuToggle) {
+    const open = siteHeader.classList.toggle("mobile-menu-open");
+    mobileMenuToggle.setAttribute("aria-expanded", String(open));
+    mobileMenuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    return;
+  }
+  if (event.target.closest("#primary-navigation a")) {
+    siteHeader?.classList.remove("mobile-menu-open");
+    document.querySelector("#mobile-menu-toggle")?.setAttribute("aria-expanded", "false");
+  } else if (siteHeader?.classList.contains("mobile-menu-open") && !event.target.closest(".site-header")) {
+    siteHeader.classList.remove("mobile-menu-open");
+    document.querySelector("#mobile-menu-toggle")?.setAttribute("aria-expanded", "false");
+  }
   if (event.target.closest("[data-hero-next]")) { showHeroSlide(activeHeroSlide + 1); return; }
   if (event.target.closest("[data-hero-prev]")) { showHeroSlide(activeHeroSlide - 1); return; }
   const heroDot = event.target.closest("[data-hero-index]");
@@ -757,6 +878,13 @@ document.addEventListener("click", (event) => {
   if (categoryButton) {
     state.activeCategory = categoryButton.dataset.category;
     renderMenu();
+    return;
+  }
+  const heroVariantButton = event.target.closest("[data-hero-variant-item]");
+  if (heroVariantButton) {
+    const itemId = heroVariantButton.dataset.heroVariantItem;
+    state.variantSelections[itemId] = Number(heroVariantButton.dataset.heroVariantIndex);
+    showHeroSlide(activeHeroSlide);
     return;
   }
   const variantButton = event.target.closest("[data-variant-item]");
@@ -838,7 +966,11 @@ document.addEventListener("keydown", (event) => {
     document.querySelector("#menu-search").focus();
     document.querySelector("#menu-section").scrollIntoView({ behavior: "smooth" });
   }
-  if (event.key === "Escape") { closeCart(); closeCheckout(); }
+  if (event.key === "Escape") {
+    closeCart(); closeCheckout();
+    document.querySelector(".site-header")?.classList.remove("mobile-menu-open");
+    document.querySelector("#mobile-menu-toggle")?.setAttribute("aria-expanded", "false");
+  }
 });
 
 // PWA install experience. Android Chromium browsers can offer a native install prompt.
@@ -968,6 +1100,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+renderTopPicks();
 renderMenu();
 renderCart();
 setFulfilment("Delivery");
