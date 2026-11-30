@@ -7,7 +7,7 @@ if (window.location.pathname.startsWith("/admin")) {
   import("./customer-premium.css");
   import("./offers.js");
 } else {
-  import("./customer-premium.css").then(() => import("./hero-depth.css"));
+  import("./customer-premium.css").then(() => import("./zhack-storefront.css"));
 
 const imageAssets = {
   chicken: new URL("../huhus/1.jpg", import.meta.url).href,
@@ -174,79 +174,110 @@ app.innerHTML = `
   </header>
 
   <main>
-    <section class="hero offers-hero deal-stage" aria-label="Featured Huhu's deals">
-      <div class="offers-hero-inner">
-        <div class="offers-visual hero-depth-visual">
-          <div class="hero-depth-scene" aria-hidden="true">
-            <div class="hero-depth-orbit hero-depth-orbit--back"></div>
-            <div class="hero-depth-plate"></div>
-            <svg class="hero-depth-prop hero-depth-leaf hero-depth-leaf--left" viewBox="0 0 120 76" aria-hidden="true">
-              <path d="M8 63C20 5 77-5 112 8 102 58 49 83 8 63Z" fill="#6D9B42"/>
-              <path d="M12 64C44 45 71 27 108 10" fill="none" stroke="#C2D88A" stroke-width="3" stroke-linecap="round"/>
-              <path d="M40 47 34 25M61 35 58 17M78 26 91 27" fill="none" stroke="#A7C66C" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <svg class="hero-depth-prop hero-depth-leaf hero-depth-leaf--right" viewBox="0 0 120 76" aria-hidden="true">
-              <path d="M8 63C20 5 77-5 112 8 102 58 49 83 8 63Z" fill="#477D36"/>
-              <path d="M12 64C44 45 71 27 108 10" fill="none" stroke="#A6C96A" stroke-width="3" stroke-linecap="round"/>
-              <path d="M40 47 34 25M61 35 58 17M78 26 91 27" fill="none" stroke="#91B65A" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <svg class="hero-depth-prop hero-depth-tomato hero-depth-tomato--top" viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="52" r="43" fill="#D83B2F"/>
-              <circle cx="50" cy="52" r="34" fill="#F15B43"/>
-              <path d="M50 17 54 45 75 29 60 53 86 57 59 61 69 83 50 65 34 84 41 60 15 56 41 52 27 31 46 44Z" fill="#F5B15C"/>
-              <path d="M50 11 55 23 69 18 61 30 72 38 57 36 50 48 44 36 29 39 40 29 32 17 46 23Z" fill="#447D38"/>
-            </svg>
-            <svg class="hero-depth-prop hero-depth-pepperoni" viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r="47" fill="#8D1D1D"/>
-              <circle cx="50" cy="50" r="39" fill="#C83B30"/>
-              <g fill="#8B2522" opacity=".72">
-                <circle cx="34" cy="31" r="4"/><circle cx="61" cy="27" r="3"/><circle cx="69" cy="52" r="4"/>
-                <circle cx="42" cy="63" r="5"/><circle cx="27" cy="53" r="3"/><circle cx="56" cy="72" r="3"/>
-              </g>
-              <g fill="#F7B64D" opacity=".85"><circle cx="44" cy="43" r="2"/><circle cx="61" cy="57" r="2"/><circle cx="36" cy="75" r="2"/></g>
-            </svg>
-            <span class="hero-depth-spark hero-depth-spark--one"></span>
-            <span class="hero-depth-spark hero-depth-spark--two"></span>
-            <span class="hero-depth-spark hero-depth-spark--three"></span>
-            <span class="hero-depth-caption">FRESH FROM THE HUHU'S KITCHEN</span>
+    <section class="hero offers-hero zhack-hero" aria-label="Huhu's Pizza & Grill featured food">
+      <div class="zhack-hero-inner">
+        <div class="zhack-hero-copy">
+          <div class="zhack-sticker zhack-open-sticker"><span class="sticker-spark">✦</span> PIZZA & GRILL IN KITISURU</div>
+          <h1>Pizza.<br>Big bites.<br><span>Good times.</span></h1>
+          <p>Your spot for loaded pizzas, burgers, crispy chicken and something sweet. Find your Huhu's favourite and get your order started.</p>
+          <div class="zhack-hero-actions">
+            <button class="zhack-button zhack-button-primary" type="button" data-go-category="Pizza">Find your slice <span>↗</span></button>
+            <a class="zhack-button zhack-button-light" href="#visit-us">Find Huhu's <span>↗</span></a>
           </div>
-          <div class="offers-image-stack" aria-label="Featured Huhu's food photography">
-            <div class="offers-image active" data-offer-image="0">
-              <img id="hero-offer-image-0" src="${escapeHtml(initialHeroItems[0]?.image || pizzaImage)}" alt="${escapeHtml(initialHeroItems[0]?.name || "Huhu's Meat Deluxe pizza")}">
-            </div>
-            <div class="offers-image" data-offer-image="1">
-              <img id="hero-offer-image-1" src="${escapeHtml(initialHeroItems[1]?.image || imageAssets.burger)}" alt="${escapeHtml(initialHeroItems[1]?.name || "Huhu's Burger Combo")}">
-            </div>
-            <div class="offers-image" data-offer-image="2">
-              <img id="hero-offer-image-2" src="${escapeHtml(initialHeroItems[2]?.image || imageAssets.chicken)}" alt="${escapeHtml(initialHeroItems[2]?.name || "Crunchy Family Feast")}">
-            </div>
+          <div class="zhack-hero-note"><span class="zhack-note-dot"></span> PIZZA, BURGERS, CHICKEN & MORE</div>
+        </div>
+        <div class="offers-visual hero-depth-visual zhack-hero-visual">
+          <div class="zhack-hero-art" aria-hidden="true">
+            <div class="zhack-hero-orbit"></div>
+            <div class="zhack-basil zhack-basil-left"><svg viewBox="0 0 200 100"><path d="M12 51C32 9 91 3 188 51 106 100 40 91 12 51Z" fill="#3C8738" stroke="#27120F" stroke-width="5"/><path d="M15 52 186 51M51 52 72 22M86 52 111 17M119 52 151 34M51 52 72 82M87 52 111 83M120 52 150 68" fill="none" stroke="#B7D77A" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <div class="zhack-basil zhack-basil-right"><svg viewBox="0 0 200 100"><path d="M12 51C32 9 91 3 188 51 106 100 40 91 12 51Z" fill="#2E7134" stroke="#27120F" stroke-width="5"/><path d="M15 52 186 51M51 52 72 22M86 52 111 17M119 52 151 34M51 52 72 82M87 52 111 83M120 52 150 68" fill="none" stroke="#B7D77A" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <svg class="zhack-ingredient zhack-tomato" viewBox="0 0 120 120"><circle cx="60" cy="64" r="45" fill="#E64B3C" stroke="#27120F" stroke-width="5"/><path d="M60 15 68 35 90 25 78 46 101 58 77 62 87 87 62 72 43 93 46 66 20 62 43 51 30 29 53 38Z" fill="#F9B85B" stroke="#27120F" stroke-width="3"/><path d="M60 14 66 26 81 19 72 34 88 43 69 41 60 55 51 41 34 44 47 32 38 18 54 25Z" fill="#417D36" stroke="#27120F" stroke-width="3"/></svg>
+            <svg class="zhack-ingredient zhack-mushroom" viewBox="0 0 130 120"><path d="M48 59 40 110Q64 120 88 110L80 58Z" fill="#FFF1DA" stroke="#27120F" stroke-width="5"/><path d="M12 63C10 30 37 9 68 10 98 11 122 31 118 63 91 76 39 76 12 63Z" fill="#F0A35B" stroke="#27120F" stroke-width="5"/><ellipse cx="39" cy="42" rx="7" ry="8" fill="#FFF1DA" stroke="#27120F" stroke-width="3"/><ellipse cx="72" cy="28" rx="7" ry="8" fill="#FFF1DA" stroke="#27120F" stroke-width="3"/><ellipse cx="93" cy="49" rx="7" ry="8" fill="#FFF1DA" stroke="#27120F" stroke-width="3"/></svg>
+            <svg class="zhack-ingredient zhack-pepperoni" viewBox="0 0 120 120"><circle cx="60" cy="60" r="49" fill="#D74735" stroke="#27120F" stroke-width="5"/><circle cx="38" cy="39" r="7" fill="#8B201D"/><circle cx="73" cy="30" r="6" fill="#8B201D"/><circle cx="84" cy="66" r="7" fill="#8B201D"/><circle cx="47" cy="78" r="8" fill="#8B201D"/><circle cx="28" cy="62" r="5" fill="#8B201D"/><path d="M33 25Q49 11 68 16" stroke="#FFF1DA" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            <span class="zhack-fresh-badge">BIG FLAVOUR<br>ENERGY <b>✦</b></span>
           </div>
-          <div class="offer-controls">
-            <div class="offer-dots" role="tablist" aria-label="Choose a featured deal">
+          <div class="offers-image-stack zhack-pizza-stack" aria-label="Featured Huhu's food photography">
+            <div class="offers-image active" data-offer-image="0"><img id="hero-offer-image-0" src="${escapeHtml(initialHeroItems[0]?.image || pizzaImage)}" alt="${escapeHtml(initialHeroItems[0]?.name || "Huhu's Meat Deluxe pizza")}"></div>
+            <div class="offers-image" data-offer-image="1"><img id="hero-offer-image-1" src="${escapeHtml(initialHeroItems[1]?.image || imageAssets.burger)}" alt="${escapeHtml(initialHeroItems[1]?.name || "Huhu's Burger Combo")}"></div>
+            <div class="offers-image" data-offer-image="2"><img id="hero-offer-image-2" src="${escapeHtml(initialHeroItems[2]?.image || imageAssets.chicken)}" alt="${escapeHtml(initialHeroItems[2]?.name || "Crunchy Family Feast")}"></div>
+          </div>
+          <article class="hero-offer-card">
+            <div class="hero-offer-card-top"><span id="hero-offer-kicker">THE HUHU'S PIZZA FAVOURITE</span><span class="hero-live-dot"></span></div>
+            <h2 id="hero-offer-title">${escapeHtml(initialHeroItems[0]?.name || featuredDeals[0].fallbackName)}<span class="deal-title-period">.</span></h2>
+            <p id="hero-offer-description">${escapeHtml(initialHeroItems[0]?.description || featuredDeals[0].fallbackDescription)}</p>
+            <div class="hero-variant-picker" id="hero-variant-picker" hidden></div>
+            <div class="offer-price-line">
+              <div><span id="hero-price-label">PIZZA SIZE & PRICE</span><strong id="hero-offer-price">KES ${money(initialHeroItems[0]?.variants?.[0]?.price ?? initialHeroItems[0]?.price ?? 650)}</strong></div>
+              <button class="offer-cta" id="hero-add-offer" type="button" data-add="pizza-meat-deluxe">Add to order <span>↗</span></button>
+            </div>
+          </article>
+          <div class="offer-controls zhack-hero-controls">
+            <div class="offer-dots" role="tablist" aria-label="Choose a featured Huhu's item">
               ${featuredDeals.map((deal, index) => `<button class="offer-dot ${index === 0 ? "active" : ""}" type="button" data-hero-index="${index}" aria-label="Show ${escapeHtml(initialHeroItems[index]?.name || deal.fallbackName)}" aria-selected="${index === 0}"></button>`).join("")}
             </div>
             <span class="offer-count"><b id="offer-current">01</b> / <span id="offer-total">${String(featuredDeals.length).padStart(2, "0")}</span></span>
-            <div class="offer-arrows">
-              <button type="button" data-hero-prev aria-label="Previous deal">←</button>
-              <button type="button" data-hero-next aria-label="Next deal">→</button>
-            </div>
+            <div class="offer-arrows"><button type="button" data-hero-prev aria-label="Previous featured item">←</button><button type="button" data-hero-next aria-label="Next featured item">→</button></div>
           </div>
-        </div>
-        <div class="offers-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> THE HUHU'S DEALS</div>
-          <div class="offers-kicker" id="hero-offer-kicker">THE HUHU'S PIZZA FAVOURITE</div>
-          <h1 id="hero-offer-title">${escapeHtml(initialHeroItems[0]?.name || featuredDeals[0].fallbackName)}<span class="deal-title-period">.</span></h1>
-          <p id="hero-offer-description">${escapeHtml(initialHeroItems[0]?.description || featuredDeals[0].fallbackDescription)}</p>
-          <div class="hero-variant-picker" id="hero-variant-picker" hidden></div>
-          <div class="offer-price-line">
-            <div><span id="hero-price-label">PIZZA SIZE & PRICE</span><strong id="hero-offer-price">KES ${money(initialHeroItems[0]?.variants?.[0]?.price ?? initialHeroItems[0]?.price ?? 650)}</strong></div>
-            <small>Made fresh when you order.</small>
-          </div>
-          <button class="offer-cta" id="hero-add-offer" type="button" data-add="pizza-meat-deluxe">Add Small to your order <span>↗</span></button>
-          <button class="offers-menu-link" type="button" data-go-category="Offers">Browse all Huhu's offers <span>↗</span></button>
         </div>
       </div>
       <div class="hero-bottom-mark">HUHU'S PIZZA & GRILL <span>•</span> KITISURU, NAIROBI</div>
+    </section>
+
+    <section class="top-picks-section" id="top-picks">
+      <div class="zhack-section-container">
+        <div class="zhack-section-heading">
+          <div><span class="zhack-eyebrow">✦ A FEW FAVOURITES</span><h2>Huhu's top picks<span>.</span></h2><p>Start with a favourite, then find a new one.</p></div>
+          <a class="zhack-button zhack-button-light" href="#menu-section">View the menu <span>↗</span></a>
+        </div>
+        <div class="top-picks-grid" id="top-picks-grid"></div>
+      </div>
+    </section>
+
+    <section class="featured-promo-banner">
+      <div class="featured-promo-photo"><img src="${menuImageMap["pizza-meat-deluxe"] || pizzaImage}" alt="Huhu's Meat Deluxe pizza" loading="lazy"></div>
+      <div class="featured-promo-copy">
+        <span class="zhack-eyebrow zhack-eyebrow-gold">✦ MADE FOR THE TABLE</span>
+        <h2>Bring your people.<br><span>We'll bring the flavour.</span></h2>
+        <p>From a loaded pizza to burgers, chicken and sides, there's plenty to put in the middle of the table.</p>
+        <a class="zhack-button zhack-button-primary" href="/offers">See Huhu's offers <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu-section">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> PICK YOUR FAVOURITES</div><h2>The Huhu's menu</h2><p>What are you in the mood for today?</p></div>
+        <div class="menu-search"><span>⌕</span><input id="menu-search" type="search" placeholder="Search the menu..." aria-label="Search menu"><kbd>⌘ K</kbd></div>
+      </div>
+      <div class="category-bar" id="category-bar"></div>
+      <div class="menu-meta"><span id="results-label">Showing all menu items</span><span>Prices in <b>KES</b></span></div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="visit-section" id="visit-us">
+      <div class="visit-photo"><img src="${menuImageMap["pizza-meat-deluxe"] || pizzaImage}" alt="A Huhu's pizza ready to share" loading="lazy"><span class="visit-photo-sticker">KITISURU<br>FAVOURITES <b>✦</b></span></div>
+      <div class="visit-intro">
+        <span class="zhack-eyebrow">✦ COME THROUGH</span>
+        <h2>Your neighbourhood<br>pizza stop<span>.</span></h2>
+        <p>Find Huhu's at Total Energies, Kitisuru Place, Getathuru Road, Nairobi. Come by or start your order online.</p>
+        <a class="zhack-button zhack-button-primary" href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Get directions <span>↗</span></a>
+        <div class="visit-details">
+          <div><small>FIND US</small><b>Total Energies, Kitisuru Place<br>Getathuru Road, Nairobi</b></div>
+          <div><small>CALL TO ORDER</small><b>+254 743 830 555</b></div>
+          <div><small>OPEN DAILY</small><b>Monday – Sunday<br>8:00 AM – 11:00 PM</b></div>
+          <a class="visit-call" href="tel:+254743830555">Call Huhu's <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="huhu-ways-section">
+      <div class="zhack-section-container">
+        <div class="zhack-section-heading"><div><span class="zhack-eyebrow">✦ PICK YOUR KIND OF GOOD</span><h2>What's the mood today<span>?</span></h2><p>A little something for whatever you're craving.</p></div></div>
+        <div class="huhu-ways-grid">
+          <article class="huhu-way-card huhu-way-pizza"><span>01 / PIZZA</span><h3>Slice into<br>something good.</h3><p>Meat Deluxe, Hawaiian, Four Seasons and more.</p><button type="button" data-go-category="Pizza">Explore pizzas <b>↗</b></button></article>
+          <article class="huhu-way-card huhu-way-grill"><span>02 / FROM THE GRILL</span><h3>Big bites.<br>Good times.</h3><p>Burgers, crispy chicken and sides.</p><button type="button" data-go-category="Burgers">Explore the grill <b>↗</b></button></article>
+          <article class="huhu-way-card huhu-way-sweet"><span>03 / SOMETHING SWEET</span><h3>Save a little<br>room.</h3><p>Milkshakes, ice cream, juices and more.</p><button type="button" data-go-category="Milkshakes">Find your treat <b>↗</b></button></article>
+        </div>
+      </div>
     </section>
 
     <section class="daily-offers-section" id="daily-offers">
@@ -287,29 +318,9 @@ app.innerHTML = `
       <div class="daily-offers-foot"><span>Swipe to explore more offers</span><span class="daily-progress"><i></i></span></div>
     </section>
 
-    <section class="menu-section" id="menu-section">
-      <div class="section-heading">
-        <div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> PICK YOUR FAVOURITES</div><h2>The Huhu's menu</h2><p>What are you in the mood for today?</p></div>
-        <div class="menu-search"><span>⌕</span><input id="menu-search" type="search" placeholder="Search the menu..." aria-label="Search menu"><kbd>⌘ K</kbd></div>
-      </div>
-      <div class="category-bar" id="category-bar"></div>
-      <div class="menu-meta"><span id="results-label">Showing all menu items</span><span>Prices in <b>KES</b></span></div>
-      <div class="product-grid" id="product-grid"></div>
-    </section>
-
-    <section class="visit-section" id="visit-us">
-      <div class="visit-intro">
-        <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> COME THROUGH</div>
-        <h2>Good food is<br>closer than you think<span>.</span></h2>
-        <p>Find Huhu's at Total Energies, Kitisuru Place, Getathuru Road, Nairobi.</p>
-        <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Get directions <span>↗</span></a>
-      </div>
-      <div class="visit-details">
-        <div><small>FIND US</small><b>Total Energies, Kitisuru Place<br>Getathuru Road, Nairobi</b></div>
-        <div><small>CALL TO ORDER</small><b>+254 743 830 555</b></div>
-        <div><small>OPEN DAILY</small><b>Monday – Sunday<br>8:00 AM – 11:00 PM</b></div>
-        <a class="visit-call" href="tel:+254743830555">Call Huhu's <span>↗</span></a>
-      </div>
+    <section class="zhack-order-cta">
+      <div class="zhack-cta-copy"><span class="zhack-eyebrow zhack-eyebrow-gold">✦ YOUR NEXT HUHU'S MOMENT</span><h2>Ready for your<br><span>first bite?</span></h2><p>Pick your favourites and build your order.</p><button class="zhack-button zhack-button-primary" type="button" data-go-category="All">Start your order <span>↗</span></button></div>
+      <div class="zhack-cta-art" aria-hidden="true"><img src="${menuImageMap["pizza-meat-deluxe"] || pizzaImage}" alt=""><span>HUHU'S<br>GOOD FOOD <b>✦</b></span></div>
     </section>
   </main>
 
