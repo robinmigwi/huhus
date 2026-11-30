@@ -7,7 +7,7 @@ if (window.location.pathname.startsWith("/admin")) {
   import("./customer-premium.css");
   import("./offers.js");
 } else {
-  import("./customer-premium.css");
+  import("./customer-premium.css").then(() => import("./hero-depth.css"));
 
 const imageAssets = {
   chicken: new URL("../huhus/1.jpg", import.meta.url).href,
@@ -120,6 +120,7 @@ menu = menu.map((item) => ({ ...item, image: menuImageMap[item.id] || categoryIm
 categories = categories.map((category) => ({ ...category, image: categoryImageMap[category.id] || category.image }));
 
 const featuredDeals = [
+  { id: "pizza-meat-deluxe", kicker: "THE HUHU'S PIZZA FAVOURITE", fallbackName: "Meat Deluxe", fallbackDescription: "BBQ steak, boerewors, macon and pepperoni." },
   { id: "offer-burger-combo", kicker: "THE EVERYDAY COMBO", fallbackName: "Huhu's Burger Combo", fallbackDescription: "Burger, fries and Coca-Cola." },
   { id: "offer-family-feast", kicker: "MADE FOR SHARING", fallbackName: "Crunchy Family Feast", fallbackDescription: "12 pieces of chicken, 2 chips, 2 coleslaw and 2-litre soda." },
 ];
@@ -175,21 +176,56 @@ app.innerHTML = `
   <main>
     <section class="hero offers-hero deal-stage" aria-label="Featured Huhu's deals">
       <div class="offers-hero-inner">
-        <div class="offers-visual">
-          <div class="offers-image-stack" aria-label="Featured deal photography">
+        <div class="offers-visual hero-depth-visual">
+          <div class="hero-depth-scene" aria-hidden="true">
+            <div class="hero-depth-orbit hero-depth-orbit--back"></div>
+            <div class="hero-depth-plate"></div>
+            <svg class="hero-depth-prop hero-depth-leaf hero-depth-leaf--left" viewBox="0 0 120 76" aria-hidden="true">
+              <path d="M8 63C20 5 77-5 112 8 102 58 49 83 8 63Z" fill="#6D9B42"/>
+              <path d="M12 64C44 45 71 27 108 10" fill="none" stroke="#C2D88A" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 47 34 25M61 35 58 17M78 26 91 27" fill="none" stroke="#A7C66C" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="hero-depth-prop hero-depth-leaf hero-depth-leaf--right" viewBox="0 0 120 76" aria-hidden="true">
+              <path d="M8 63C20 5 77-5 112 8 102 58 49 83 8 63Z" fill="#477D36"/>
+              <path d="M12 64C44 45 71 27 108 10" fill="none" stroke="#A6C96A" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 47 34 25M61 35 58 17M78 26 91 27" fill="none" stroke="#91B65A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="hero-depth-prop hero-depth-tomato hero-depth-tomato--top" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="52" r="43" fill="#D83B2F"/>
+              <circle cx="50" cy="52" r="34" fill="#F15B43"/>
+              <path d="M50 17 54 45 75 29 60 53 86 57 59 61 69 83 50 65 34 84 41 60 15 56 41 52 27 31 46 44Z" fill="#F5B15C"/>
+              <path d="M50 11 55 23 69 18 61 30 72 38 57 36 50 48 44 36 29 39 40 29 32 17 46 23Z" fill="#447D38"/>
+            </svg>
+            <svg class="hero-depth-prop hero-depth-pepperoni" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="47" fill="#8D1D1D"/>
+              <circle cx="50" cy="50" r="39" fill="#C83B30"/>
+              <g fill="#8B2522" opacity=".72">
+                <circle cx="34" cy="31" r="4"/><circle cx="61" cy="27" r="3"/><circle cx="69" cy="52" r="4"/>
+                <circle cx="42" cy="63" r="5"/><circle cx="27" cy="53" r="3"/><circle cx="56" cy="72" r="3"/>
+              </g>
+              <g fill="#F7B64D" opacity=".85"><circle cx="44" cy="43" r="2"/><circle cx="61" cy="57" r="2"/><circle cx="36" cy="75" r="2"/></g>
+            </svg>
+            <span class="hero-depth-spark hero-depth-spark--one"></span>
+            <span class="hero-depth-spark hero-depth-spark--two"></span>
+            <span class="hero-depth-spark hero-depth-spark--three"></span>
+            <span class="hero-depth-caption">FRESH FROM THE HUHU'S KITCHEN</span>
+          </div>
+          <div class="offers-image-stack" aria-label="Featured Huhu's food photography">
             <div class="offers-image active" data-offer-image="0">
-              <img id="hero-offer-image-0" src="${escapeHtml(initialHeroItems[0]?.image || imageAssets.burger)}" alt="${escapeHtml(initialHeroItems[0]?.name || "Huhu's Burger Combo")}">
+              <img id="hero-offer-image-0" src="${escapeHtml(initialHeroItems[0]?.image || pizzaImage)}" alt="${escapeHtml(initialHeroItems[0]?.name || "Huhu's Meat Deluxe pizza")}">
             </div>
             <div class="offers-image" data-offer-image="1">
-              <img id="hero-offer-image-1" src="${escapeHtml(initialHeroItems[1]?.image || imageAssets.chicken)}" alt="${escapeHtml(initialHeroItems[1]?.name || "Crunchy Family Feast")}">
+              <img id="hero-offer-image-1" src="${escapeHtml(initialHeroItems[1]?.image || imageAssets.burger)}" alt="${escapeHtml(initialHeroItems[1]?.name || "Huhu's Burger Combo")}">
+            </div>
+            <div class="offers-image" data-offer-image="2">
+              <img id="hero-offer-image-2" src="${escapeHtml(initialHeroItems[2]?.image || imageAssets.chicken)}" alt="${escapeHtml(initialHeroItems[2]?.name || "Crunchy Family Feast")}">
             </div>
           </div>
           <div class="offer-controls">
             <div class="offer-dots" role="tablist" aria-label="Choose a featured deal">
-              <button class="offer-dot active" type="button" data-hero-index="0" aria-label="Show Huhu's Burger Combo" aria-selected="true"></button>
-              <button class="offer-dot" type="button" data-hero-index="1" aria-label="Show Crunchy Family Feast" aria-selected="false"></button>
+              ${featuredDeals.map((deal, index) => `<button class="offer-dot ${index === 0 ? "active" : ""}" type="button" data-hero-index="${index}" aria-label="Show ${escapeHtml(initialHeroItems[index]?.name || deal.fallbackName)}" aria-selected="${index === 0}"></button>`).join("")}
             </div>
-            <span class="offer-count"><b id="offer-current">01</b> / 02</span>
+            <span class="offer-count"><b id="offer-current">01</b> / <span id="offer-total">${String(featuredDeals.length).padStart(2, "0")}</span></span>
             <div class="offer-arrows">
               <button type="button" data-hero-prev aria-label="Previous deal">←</button>
               <button type="button" data-hero-next aria-label="Next deal">→</button>
@@ -201,6 +237,7 @@ app.innerHTML = `
           <div class="offers-kicker" id="hero-offer-kicker">THE EVERYDAY COMBO</div>
           <h1 id="hero-offer-title">${escapeHtml(initialHeroItems[0]?.name || featuredDeals[0].fallbackName)}<span class="deal-title-period">.</span></h1>
           <p id="hero-offer-description">${escapeHtml(initialHeroItems[0]?.description || featuredDeals[0].fallbackDescription)}</p>
+          <div class="hero-variant-picker" id="hero-variant-picker" hidden></div>
           <div class="offer-price-line">
             <div><span>ONE GOOD PRICE</span><strong id="hero-offer-price">KES ${money(initialHeroItems[0]?.price ?? 650)}</strong></div>
             <small>Made fresh when you order.</small>
@@ -645,11 +682,23 @@ function showHeroSlide(index) {
   const title = document.querySelector("#hero-offer-title");
   const description = document.querySelector("#hero-offer-description");
   const price = document.querySelector("#hero-offer-price");
+  const variantPicker = document.querySelector("#hero-variant-picker");
+  const variants = item?.variants || [];
+  const selectedVariantIndex = Math.min(state.variantSelections[deal.id] || 0, Math.max(0, variants.length - 1));
+  const selectedVariant = variants[selectedVariantIndex];
   if (kicker) kicker.textContent = deal.kicker;
   if (title) title.innerHTML = `${escapeHtml(item?.name || deal.fallbackName)}<span class="deal-title-period">.</span>`;
   if (description) description.textContent = item?.description || deal.fallbackDescription;
   if (price) {
-    price.textContent = Number.isFinite(item?.price) ? `KES ${money(item.price)}` : "Ask in store";
+    price.textContent = selectedVariant
+      ? `KES ${money(selectedVariant.price)}`
+      : Number.isFinite(item?.price) ? `KES ${money(item.price)}` : "Ask in store";
+  }
+  if (variantPicker) {
+    variantPicker.hidden = !variants.length;
+    variantPicker.innerHTML = variants.length
+      ? `<span class="hero-variant-heading">CHOOSE YOUR SIZE</span><div class="hero-variant-options">${variants.map((variant, index) => `<button type="button" class="hero-variant-option ${index === selectedVariantIndex ? "selected" : ""}" data-hero-variant-item="${escapeHtml(item.id)}" data-hero-variant-index="${index}" aria-pressed="${index === selectedVariantIndex}"><span>${escapeHtml(variant.label)}</span><b>KES ${money(variant.price)}</b></button>`).join("")}</div>`
+      : "";
   }
 
   const count = document.querySelector("#offer-current");
@@ -658,9 +707,12 @@ function showHeroSlide(index) {
   if (addButton) {
     addButton.dataset.add = deal.id;
     addButton.disabled = !item || item.available === false;
+    addButton.innerHTML = selectedVariant
+      ? `Add ${escapeHtml(selectedVariant.label)} to your order <span>↗</span>`
+      : `Add this deal to your order <span>↗</span>`;
     addButton.setAttribute("aria-label", item?.available === false
       ? `${item.name} is currently unavailable`
-      : `Add ${item?.name || deal.fallbackName} to your order`);
+      : `Add ${selectedVariant ? selectedVariant.label + " " : ""}${item?.name || deal.fallbackName} to your order`);
   }
 }
 showHeroSlide(0);
@@ -757,6 +809,13 @@ document.addEventListener("click", (event) => {
   if (categoryButton) {
     state.activeCategory = categoryButton.dataset.category;
     renderMenu();
+    return;
+  }
+  const heroVariantButton = event.target.closest("[data-hero-variant-item]");
+  if (heroVariantButton) {
+    const itemId = heroVariantButton.dataset.heroVariantItem;
+    state.variantSelections[itemId] = Number(heroVariantButton.dataset.heroVariantIndex);
+    showHeroSlide(activeHeroSlide);
     return;
   }
   const variantButton = event.target.closest("[data-variant-item]");
