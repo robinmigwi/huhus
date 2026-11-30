@@ -450,6 +450,18 @@ function renderProductCard(item, compact = false) {
     </article>`;
 }
 
+function renderTopPicks() {
+  const holder = document.querySelector("#top-picks-grid");
+  if (!holder) return;
+  const preferred = ["pizza-meat-deluxe", "pizza-hawaiian", "burger-crunchy-chicken"];
+  const picks = preferred.map(id => menu.find(item => item.id === id)).filter(Boolean).slice(0, 3);
+  holder.innerHTML = picks.map((item, index) => `
+    <div class="top-pick-wrap">
+      <span class="top-pick-index">0${index + 1} / HUHU'S PICK</span>
+      ${renderProductCard(item, false)}
+    </div>`).join("");
+}
+
 function renderMenu() {
   const grid = document.querySelector("#product-grid");
   const visible = getVisibleItems();
@@ -629,6 +641,7 @@ async function loadBackendMenu() {
       const previous = new Map(categories.map((item) => [item.id, item]));
       categories = payload.categories.map((item) => ({ ...(previous.get(item.id) || {}), ...item, image: item.image_url || categoryImageMap[item.id] || (previous.get(item.id) || {}).image || pizzaImage }));
     }
+    renderTopPicks();
     renderMenu();
     showHeroSlide(activeHeroSlide);
   } catch { /* keep the bundled catalogue available when offline */ }
@@ -1065,6 +1078,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+renderTopPicks();
 renderMenu();
 renderCart();
 setFulfilment("Delivery");
