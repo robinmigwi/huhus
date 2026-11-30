@@ -397,6 +397,33 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .offers-page-card-foot > span { color:var(--h-ink); font-family:"Lilita One",sans-serif; font-size:12px; }
 .offers-page-card-foot a { color:var(--h-red-deep); font-weight:1000; }
 
+.mobile-menu-toggle {
+  display:none;
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:4px;
+  border:2px solid var(--h-ink);
+  border-radius:50%;
+  color:var(--h-ink);
+  background:var(--h-gold);
+  box-shadow:3px 3px 0 var(--h-ink);
+}
+.mobile-menu-toggle span {
+  width:15px;
+  height:2px;
+  display:block;
+  border-radius:2px;
+  background:currentColor;
+  transition:transform .18s,opacity .18s;
+}
+.site-header.mobile-menu-open .mobile-menu-toggle span:first-child { transform:translateY(6px) rotate(45deg); }
+.site-header.mobile-menu-open .mobile-menu-toggle span:nth-child(2) { opacity:0; }
+.site-header.mobile-menu-open .mobile-menu-toggle span:last-child { transform:translateY(-6px) rotate(-45deg); }
+
 /* Responsive: stack the source template's hero and cards cleanly on tablets and phones. */
 @media (max-width:1100px) {
   .zhack-hero-inner { grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr); gap:28px; }
@@ -411,6 +438,35 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .brand img { width:47px; height:43px; }
   .brand small { font-size:6px; }
   .desktop-nav { display:none; }
+  .mobile-menu-toggle { display:inline-flex; }
+  .site-header.mobile-menu-open .desktop-nav {
+    position:absolute;
+    top:calc(100% + 5px);
+    left:13px;
+    right:13px;
+    z-index:45;
+    height:auto;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    margin:0;
+    padding:8px;
+    border:2px solid var(--h-ink);
+    border-radius:18px;
+    background:#FFF7E8;
+    box-shadow:5px 5px 0 var(--h-ink);
+  }
+  .site-header.mobile-menu-open .desktop-nav a {
+    min-height:44px;
+    height:auto;
+    padding:12px 13px;
+    border-radius:11px;
+    font-size:11px;
+  }
+  .site-header.mobile-menu-open .desktop-nav a:hover,
+  .site-header.mobile-menu-open .desktop-nav a.nav-active { color:var(--h-red-deep); background:#F4DCA8; }
+  .site-header.mobile-menu-open .desktop-nav .nav-active:after { display:none; }
   .header-actions { margin-left:auto; gap:7px; }
   .install-app { padding:8px 10px; font-size:9px; }
   .header-cart { padding:8px 9px; gap:6px; }
