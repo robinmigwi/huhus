@@ -637,9 +637,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .site-header .brand img {
   display: block;
-  width: 76px;
-  height: 61px;
-  flex: 0 0 76px;
+  width: 94px;
+  height: 74px;
+  flex: 0 0 94px;
   object-fit: contain;
   object-position: center;
 }
@@ -673,9 +673,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     box-shadow: 3px 3px 0 var(--h-gold), 4px 4px 0 var(--h-ink);
   }
   .site-header .brand img {
-    width: 65px;
-    height: 52px;
-    flex-basis: 65px;
+    width: 82px;
+    height: 64px;
+    flex-basis: 82px;
   }
   .site-header .brand-wordmark { font-size: 17px; }
   .site-header .brand-wordmark small { font-size: 7px; margin-top: 4px; }
@@ -690,9 +690,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     gap: 5px;
   }
   .site-header .brand img {
-    width: 57px;
-    height: 48px;
-    flex-basis: 57px;
+    width: 72px;
+    height: 57px;
+    flex-basis: 72px;
   }
   .site-header .brand-wordmark { font-size: 15px; }
   .site-header .brand-wordmark small { font-size: 6px; letter-spacing: .12em; }
@@ -707,9 +707,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     gap: 4px;
   }
   .site-header .brand img {
-    width: 51px;
-    height: 44px;
-    flex-basis: 51px;
+    width: 64px;
+    height: 50px;
+    flex-basis: 64px;
   }
   .site-header .brand-wordmark { font-size: 13px; }
   .site-header .brand-wordmark small { font-size: 5.5px; }
