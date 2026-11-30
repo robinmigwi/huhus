@@ -17,7 +17,8 @@ app.innerHTML = [
   '<div class="preview-strip"><span class="preview-pulse"></span><b>PREVIEW ENVIRONMENT</b><span>Orders are for demonstration only</span></div>',
   '<header class="site-header">',
   '<a class="brand" href="/" aria-label="Huhu&#39;s home"><img src="', logo, '" alt="Huhu&#39;s Pizza & Grill logo"><span class="brand-wordmark">HUHU&#39;S <small>PIZZA & GRILL</small></span></a>',
-  '<nav class="desktop-nav" aria-label="Main navigation"><a href="/#menu-section">Menu</a><a href="/offers" class="nav-active">Offers</a><a href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Find us</a></nav>',
+  '<nav class="desktop-nav" id="primary-navigation" aria-label="Main navigation"><a href="/#menu-section">Menu</a><a href="/offers" class="nav-active">Offers</a><a href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Find us</a></nav>',
+  '<button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>',
   '<div class="header-actions"><a class="install-app" href="/#menu-section">Order online <span>↗</span></a></div>',
   '</header>',
   '<main class="offers-page">',
@@ -26,3 +27,28 @@ app.innerHTML = [
   '</main>',
   '<footer class="site-footer"><a class="footer-brand" href="/"><img src="', logo, '" alt="Huhu&#39;s Pizza & Grill"><span>HUHU&#39;S <small>PIZZA & GRILL</small></span></a><nav><a href="/#menu-section">Menu</a><a href="/offers">Offers</a><a href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Find us</a></nav><span class="footer-demo">Ordering preview</span></footer>'
 ].join("");
+
+const mobileToggle = document.querySelector("#mobile-menu-toggle");
+const header = document.querySelector(".site-header");
+const navigation = document.querySelector("#primary-navigation");
+mobileToggle?.addEventListener("click", () => {
+  const open = header.classList.toggle("mobile-menu-open");
+  mobileToggle.setAttribute("aria-expanded", String(open));
+  mobileToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+});
+navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  header.classList.remove("mobile-menu-open");
+  mobileToggle?.setAttribute("aria-expanded", "false");
+}));
+document.addEventListener("click", event => {
+  if (header?.classList.contains("mobile-menu-open") && !event.target.closest(".site-header")) {
+    header.classList.remove("mobile-menu-open");
+    mobileToggle?.setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    header?.classList.remove("mobile-menu-open");
+    mobileToggle?.setAttribute("aria-expanded", "false");
+  }
+});
