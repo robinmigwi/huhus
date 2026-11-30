@@ -234,15 +234,15 @@ app.innerHTML = `
         </div>
         <div class="offers-copy">
           <div class="eyebrow"><span class="eyebrow-line"></span> THE HUHU'S DEALS</div>
-          <div class="offers-kicker" id="hero-offer-kicker">THE EVERYDAY COMBO</div>
+          <div class="offers-kicker" id="hero-offer-kicker">THE HUHU'S PIZZA FAVOURITE</div>
           <h1 id="hero-offer-title">${escapeHtml(initialHeroItems[0]?.name || featuredDeals[0].fallbackName)}<span class="deal-title-period">.</span></h1>
           <p id="hero-offer-description">${escapeHtml(initialHeroItems[0]?.description || featuredDeals[0].fallbackDescription)}</p>
           <div class="hero-variant-picker" id="hero-variant-picker" hidden></div>
           <div class="offer-price-line">
-            <div><span>ONE GOOD PRICE</span><strong id="hero-offer-price">KES ${money(initialHeroItems[0]?.price ?? 650)}</strong></div>
+            <div><span>ONE GOOD PRICE</span><strong id="hero-offer-price">KES ${money(initialHeroItems[0]?.variants?.[0]?.price ?? initialHeroItems[0]?.price ?? 650)}</strong></div>
             <small>Made fresh when you order.</small>
           </div>
-          <button class="offer-cta" id="hero-add-offer" type="button" data-add="offer-burger-combo">Add this deal to your order <span>↗</span></button>
+          <button class="offer-cta" id="hero-add-offer" type="button" data-add="pizza-meat-deluxe">Add Small to your order <span>↗</span></button>
           <button class="offers-menu-link" type="button" data-go-category="Offers">Browse all Huhu's offers <span>↗</span></button>
         </div>
       </div>
@@ -736,6 +736,31 @@ offersHero?.addEventListener("focusout", () => {
   window.clearInterval(heroAutoAdvance);
   heroAutoAdvance = window.setInterval(() => showHeroSlide(activeHeroSlide + 1), 6500);
 });
+
+// Gentle pointer parallax gives the food scene depth without pinning the page or slowing ordering.
+const heroDepthVisual = document.querySelector(".hero-depth-visual");
+const heroDepthReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (heroDepthVisual && !heroDepthReducedMotion) {
+  const depthProperties = ["--depth-near-x", "--depth-near-y", "--depth-mid-x", "--depth-mid-y", "--depth-far-x", "--depth-far-y", "--depth-image-x", "--depth-image-y"];
+  heroDepthVisual.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    const rect = heroDepthVisual.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    heroDepthVisual.style.setProperty("--depth-near-x", `${x * 24}px`);
+    heroDepthVisual.style.setProperty("--depth-near-y", `${y * 20}px`);
+    heroDepthVisual.style.setProperty("--depth-mid-x", `${x * 14}px`);
+    heroDepthVisual.style.setProperty("--depth-mid-y", `${y * 12}px`);
+    heroDepthVisual.style.setProperty("--depth-far-x", `${x * 8}px`);
+    heroDepthVisual.style.setProperty("--depth-far-y", `${y * 7}px`);
+    heroDepthVisual.style.setProperty("--depth-image-x", `${x * -5}px`);
+    heroDepthVisual.style.setProperty("--depth-image-y", `${y * -4}px`);
+  });
+  heroDepthVisual.addEventListener("pointerleave", () => {
+    depthProperties.forEach((property) => heroDepthVisual.style.setProperty(property, "0px"));
+  });
+}
 
 // Daily Offers carousel: autoplay through every poster, with manual controls and touch support.
 const dailyOffersTrack = document.querySelector("#daily-offers-track");
