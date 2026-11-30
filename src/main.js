@@ -239,7 +239,7 @@ app.innerHTML = `
           <p id="hero-offer-description">${escapeHtml(initialHeroItems[0]?.description || featuredDeals[0].fallbackDescription)}</p>
           <div class="hero-variant-picker" id="hero-variant-picker" hidden></div>
           <div class="offer-price-line">
-            <div><span>ONE GOOD PRICE</span><strong id="hero-offer-price">KES ${money(initialHeroItems[0]?.variants?.[0]?.price ?? initialHeroItems[0]?.price ?? 650)}</strong></div>
+            <div><span id="hero-price-label">PIZZA SIZE & PRICE</span><strong id="hero-offer-price">KES ${money(initialHeroItems[0]?.variants?.[0]?.price ?? initialHeroItems[0]?.price ?? 650)}</strong></div>
             <small>Made fresh when you order.</small>
           </div>
           <button class="offer-cta" id="hero-add-offer" type="button" data-add="pizza-meat-deluxe">Add Small to your order <span>↗</span></button>
@@ -682,6 +682,7 @@ function showHeroSlide(index) {
   const title = document.querySelector("#hero-offer-title");
   const description = document.querySelector("#hero-offer-description");
   const price = document.querySelector("#hero-offer-price");
+  const priceLabel = document.querySelector("#hero-price-label");
   const variantPicker = document.querySelector("#hero-variant-picker");
   const variants = item?.variants || [];
   const selectedVariantIndex = Math.min(state.variantSelections[deal.id] || 0, Math.max(0, variants.length - 1));
@@ -694,6 +695,7 @@ function showHeroSlide(index) {
       ? `KES ${money(selectedVariant.price)}`
       : Number.isFinite(item?.price) ? `KES ${money(item.price)}` : "Ask in store";
   }
+  if (priceLabel) priceLabel.textContent = variants.length ? "PIZZA SIZE & PRICE" : "ONE GOOD PRICE";
   if (variantPicker) {
     variantPicker.hidden = !variants.length;
     variantPicker.innerHTML = variants.length
