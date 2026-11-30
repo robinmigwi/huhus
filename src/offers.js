@@ -1,6 +1,7 @@
 document.body.classList.add("offers-route");
 const app = document.querySelector("#app");
 const logo = "https://huhuspizza.co.ke/sites/default/files/Huhus_logo.png";
+const headerLogo = "/huhus-logo-sticker.webp";
 const offers = [
   { title: "Burger Combo", image: new URL("../huhus/daily offers/burger combo.jpg", import.meta.url).href, alt: "Huhu's Burger Combo with fries and 350ml soda for KES 650" },
   { title: "Wednesday 2-Piecer", image: new URL("../huhus/daily offers/huhus-2piecer-offers every wednesday.jpg", import.meta.url).href, alt: "Wednesday 2 pieces of chicken with fries and coleslaw for KES 400, 3 to 6pm" },
@@ -16,7 +17,7 @@ const cards = offers.map((offer, index) => [
 app.innerHTML = [
   '<div class="preview-strip"><span class="preview-pulse"></span><b>PREVIEW ENVIRONMENT</b><span>Orders are for demonstration only</span></div>',
   '<header class="site-header">',
-  '<a class="brand" href="/" aria-label="Huhu&#39;s home"><img src="', logo, '" alt="Huhu&#39;s Pizza & Grill logo"><span class="brand-wordmark">HUHU&#39;S <small>PIZZA & GRILL</small></span></a>',
+  '<a class="brand" href="/" aria-label="Huhu&#39;s home"><img src="', headerLogo, '" alt="Huhu&#39;s Pizza & Grill logo"></a>',
   '<nav class="desktop-nav" id="primary-navigation" aria-label="Main navigation"><a href="/#menu-section">Menu</a><a href="/offers" class="nav-active">Offers</a><a href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Find us</a></nav>',
   '<button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>',
   '<div class="header-actions"><a class="install-app" href="/#menu-section">Order online <span>↗</span></a></div>',

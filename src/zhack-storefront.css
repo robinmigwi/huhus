@@ -619,100 +619,61 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 
-/* Brand badge: make Huhu's logo the prominent anchor at the top-right on every customer page. */
+/* Huhu's full logo artwork sits as a clean sticker at the header's top-left. */
+.site-header { height:92px; }
 .site-header .brand {
-  order: 3;
-  flex: 0 0 auto;
-  width: auto;
-  min-width: 188px;
-  min-height: 72px;
-  margin-left: 18px;
-  padding: 6px 15px 6px 9px;
-  gap: 10px;
-  border: 3px solid var(--h-ink);
-  border-radius: 17px 17px 7px 17px;
-  background: #FFF7E8;
-  box-shadow: 4px 4px 0 var(--h-gold), 6px 6px 0 var(--h-ink);
-  transform: rotate(1deg);
+  order:0;
+  flex:0 0 auto;
+  width:auto;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  gap:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  transform:none;
+  line-height:0;
 }
 .site-header .brand img {
-  display: block;
-  width: 94px;
-  height: 74px;
-  flex: 0 0 94px;
-  object-fit: contain;
-  object-position: center;
+  display:block;
+  width:96px;
+  height:82px;
+  flex:0 0 96px;
+  object-fit:contain;
+  object-position:left center;
 }
-.site-header .brand-wordmark {
-  display: flex;
-  flex-direction: column;
-  color: var(--h-red-deep);
-  font: 400 20px/.9 "Lilita One", sans-serif;
-  letter-spacing: .015em;
-  white-space: nowrap;
-}
-.site-header .brand-wordmark small {
-  margin-top: 5px;
-  color: var(--h-ink);
-  font: 900 8px/1 "Bricolage Grotesque", sans-serif;
-  letter-spacing: .14em;
-}
-.site-header .desktop-nav { order: 1; margin-left: 0; }
-.site-header .mobile-menu-toggle { order: 1; }
-.site-header .header-actions { order: 2; margin-left: auto; }
+.site-header .desktop-nav { order:1; margin-left:auto; }
+.site-header .mobile-menu-toggle { order:1; }
+.site-header .header-actions { order:2; margin-left:22px; }
 
-@media (max-width: 800px) {
-  .site-header .brand {
-    min-width: 162px;
-    min-height: 61px;
-    margin-left: 10px;
-    padding: 4px 10px 4px 6px;
-    gap: 7px;
-    border-width: 2.5px;
-    border-radius: 14px 14px 6px 14px;
-    box-shadow: 3px 3px 0 var(--h-gold), 4px 4px 0 var(--h-ink);
-  }
+@media (max-width:800px) {
+  .site-header { height:78px; }
   .site-header .brand img {
-    width: 82px;
-    height: 64px;
-    flex-basis: 82px;
+    width:86px;
+    height:74px;
+    flex-basis:86px;
   }
-  .site-header .brand-wordmark { font-size: 17px; }
-  .site-header .brand-wordmark small { font-size: 7px; margin-top: 4px; }
-  .site-header .header-actions { margin-left: auto; }
+  .site-header .desktop-nav { margin-left:0; }
+  .site-header .header-actions { margin-left:auto; }
 }
-@media (max-width: 520px) {
-  .site-header .brand {
-    min-width: 145px;
-    min-height: 56px;
-    margin-left: 7px;
-    padding: 3px 8px 3px 5px;
-    gap: 5px;
-  }
+@media (max-width:520px) {
+  .site-header { height:73px; }
   .site-header .brand img {
-    width: 72px;
-    height: 57px;
-    flex-basis: 72px;
+    width:79px;
+    height:68px;
+    flex-basis:79px;
   }
-  .site-header .brand-wordmark { font-size: 15px; }
-  .site-header .brand-wordmark small { font-size: 6px; letter-spacing: .12em; }
 }
-@media (max-width: 370px) {
-  .site-header { padding-right: 12px; padding-left: 12px; gap: 5px; }
-  .site-header .brand {
-    min-width: 132px;
-    min-height: 52px;
-    margin-left: 5px;
-    padding: 2px 6px 2px 4px;
-    gap: 4px;
-  }
+@media (max-width:370px) {
+  .site-header { height:68px; padding-right:12px; padding-left:12px; gap:5px; }
   .site-header .brand img {
-    width: 64px;
-    height: 50px;
-    flex-basis: 64px;
+    width:71px;
+    height:61px;
+    flex-basis:71px;
   }
-  .site-header .brand-wordmark { font-size: 13px; }
-  .site-header .brand-wordmark small { font-size: 5.5px; }
-  .site-header .install-app { padding: 7px 6px; }
-  .site-header .header-cart { padding: 7px 6px; }
+  .site-header .install-app { padding:7px 6px; }
+  .site-header .header-cart { padding:7px 6px; }
 }

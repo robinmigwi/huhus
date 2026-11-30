@@ -25,6 +25,7 @@ const imageAssets = {
 
 const pizzaImage = "https://huhuspizza.co.ke/sites/default/files/default_images/chicken%20hawaiin-pizza.PNG";
 const logoImage = "https://huhuspizza.co.ke/sites/default/files/Huhus_logo.png";
+const headerLogoImage = "/huhus-logo-sticker.webp";
 
 let categories = [
   { id: "Pizza", label: "Pizza", image: pizzaImage, intro: "Classic favourites, loaded with toppings." },
@@ -160,7 +161,7 @@ const app = document.querySelector("#app");
 app.innerHTML = `
   <div class="preview-strip"><span class="preview-pulse"></span><b>PREVIEW ENVIRONMENT</b><span>Orders are for demonstration only</span><span class="network-status" id="network-status">Online</span></div>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="Huhu's home"><img src="${logoImage}" alt="Huhu's Pizza & Grill logo"><span class="brand-wordmark">HUHU'S <small>PIZZA & GRILL</small></span></a>
+    <a class="brand" href="/" aria-label="Huhu's home"><img src="${headerLogoImage}" alt="Huhu's Pizza & Grill logo"></a>
     <nav class="desktop-nav" id="primary-navigation" aria-label="Main navigation">
       <a href="#menu-section" class="nav-active">Menu</a>
       <a href="/offers">Offers</a>
