@@ -161,11 +161,12 @@ app.innerHTML = `
   <div class="preview-strip"><span class="preview-pulse"></span><b>PREVIEW ENVIRONMENT</b><span>Orders are for demonstration only</span><span class="network-status" id="network-status">Online</span></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="Huhu's home"><img src="${logoImage}" alt="Huhu's Pizza & Grill logo"><span class="brand-wordmark">HUHU'S <small>PIZZA & GRILL</small></span></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
+    <nav class="desktop-nav" id="primary-navigation" aria-label="Main navigation">
       <a href="#menu-section" class="nav-active">Menu</a>
       <a href="/offers">Offers</a>
       <a href="https://www.google.com/maps/search/?api=1&query=Total+Energies%2C+Kitisuru+Place%2C+Getathuru+Road%2C+Nairobi" target="_blank" rel="noopener">Find us</a>
     </nav>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="header-actions">
       <button class="install-app" id="install-app" type="button" aria-label="Install Huhu's app">↓ <span>Install</span></button>
       <button class="header-cart" id="open-cart" aria-label="Open cart">
@@ -853,6 +854,21 @@ if (dailyOffersTrack) {
 }
 
 document.addEventListener("click", (event) => {
+  const mobileMenuToggle = event.target.closest("#mobile-menu-toggle");
+  const siteHeader = document.querySelector(".site-header");
+  if (mobileMenuToggle) {
+    const open = siteHeader.classList.toggle("mobile-menu-open");
+    mobileMenuToggle.setAttribute("aria-expanded", String(open));
+    mobileMenuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    return;
+  }
+  if (event.target.closest("#primary-navigation a")) {
+    siteHeader?.classList.remove("mobile-menu-open");
+    document.querySelector("#mobile-menu-toggle")?.setAttribute("aria-expanded", "false");
+  } else if (siteHeader?.classList.contains("mobile-menu-open") && !event.target.closest(".site-header")) {
+    siteHeader.classList.remove("mobile-menu-open");
+    document.querySelector("#mobile-menu-toggle")?.setAttribute("aria-expanded", "false");
+  }
   if (event.target.closest("[data-hero-next]")) { showHeroSlide(activeHeroSlide + 1); return; }
   if (event.target.closest("[data-hero-prev]")) { showHeroSlide(activeHeroSlide - 1); return; }
   const heroDot = event.target.closest("[data-hero-index]");
@@ -949,7 +965,11 @@ document.addEventListener("keydown", (event) => {
     document.querySelector("#menu-search").focus();
     document.querySelector("#menu-section").scrollIntoView({ behavior: "smooth" });
   }
-  if (event.key === "Escape") { closeCart(); closeCheckout(); }
+  if (event.key === "Escape") {
+    closeCart(); closeCheckout();
+    document.querySelector(".site-header")?.classList.remove("mobile-menu-open");
+    document.querySelector("#mobile-menu-toggle")?.setAttribute("aria-expanded", "false");
+  }
 });
 
 // PWA install experience. Android Chromium browsers can offer a native install prompt.
